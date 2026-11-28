@@ -1,11 +1,24 @@
-# Analyse du Marché de l'Emploi Marocain par NLP
+# Analyse du marché de l'emploi marocain par NLP
 
-## Ordre d'exécution du pipeline
+Projet de Master visant à extraire les compétences des offres d'emploi, repérer les métiers émergents et comparer les compétences recherchées aux formations proposées.
 
-1. `python src/00_pretraitement.py` *(déjà exécuté sur `data/raw/` : dédoublonnage Règles 4 & 5 + nettoyage des coupures à 900 caractères)*
-2. *(Optionnel — sur machine connectée à Internet)* `python src/00b_enrichissement_urls.py` *(récupération des descriptions > 900 car. via API SmartRecruiters, Workday CXS et JSON-LD)*
-3. `python src/01_ner_extraction.py` *(extraction NER multilingue FR / AR / EN / Darija via GLiNER + BAAI/bge-m3)*
-4. `python src/02_clustering_tm.py` *(clustering sémantique et Topic Modeling dynamique 2024–2026 via BERTopic)*
-5. `python src/03_matching_carto.py` *(adéquation compétences/formations et cartographie régionale)*
-6. `python src/04_validation_nlp.py` *(audit d'intégrité et échantillon stratifié d'évaluation manuelle)*
-7. `streamlit run app/app.py` *(tableau de bord interactif)*
+## Structure
+- `data/raw/` : fichiers sources originaux, à conserver sans modification.
+- `data/interim/` : données intermédiaires.
+- `data/processed/` : données préparées pour les analyses.
+- `notebooks/` : exploration et expérimentations.
+- `src/` : scripts Python organisés par module NLP.
+- `models/` : modèles et artefacts entraînés.
+- `reports/` : figures, tableaux et résultats.
+- `app/` : application Streamlit.
+- `tests/` : tests du projet.
+- `docs/` : documentation.
+
+## Démarrage
+1. Placer les fichiers CSV autorisés dans `data/raw/`.
+2. Créer un environnement virtuel : `python -m venv .venv`
+3. L'activer sous PowerShell : `.venv\\Scripts\\Activate.ps1`
+4. Installer les dépendances : `pip install -r requirements.txt`
+5. Lancer l'audit : `python src/data_processing/00_audit_donnees.py`
+
+L'audit est un premier diagnostic. En cas d'erreur de lecture CSV, ne pas ignorer ni supprimer les lignes : examiner le séparateur, l'encodage et les guillemets.

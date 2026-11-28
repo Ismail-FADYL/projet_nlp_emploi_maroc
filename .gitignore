@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+# Les grands artefacts peuvent être versionnés séparément si nécessaire.
+models/**
+!models/**/.gitkeep
