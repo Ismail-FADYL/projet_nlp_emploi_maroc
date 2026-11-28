@@ -39,8 +39,7 @@ def run_validation_suite():
     print(f"Clés orphelines id_offre : {orphan_offres} | Clés orphelines compétences : {orphan_skills}")
     print(f"Couverture des offres avec >= 1 compétence : {cov_rate:.1f}% ({comp_ext['id_offre'].nunique()}/{len(offres)})")
 
-    print("
-=== 2. GÉNÉRATION DE L'ÉCHANTILLON STRATIFIÉ POUR ÉVALUATION NER (50 OFFRES) ===")
+    print("=== 2. GÉNÉRATION DE L'ÉCHANTILLON STRATIFIÉ POUR ÉVALUATION NER (50 OFFRES) ===")
     quotas = {"fr": 20, "ar/fr": 15, "en": 10}
     samples = []
     for lang, n in quotas.items():
@@ -68,8 +67,7 @@ def run_validation_suite():
     ].to_csv(eval_out, index=False, encoding="utf-8-sig")
     print(f"Échantillon de {len(df_sample)} offres exporté vers : {eval_out}")
 
-    print("
-=== 3. CONTRÔLE DE QUALITÉ DU CLUSTERING BERTOPIC (SI EXÉCUTÉ) ===")
+    print("=== 3. CONTRÔLE DE QUALITÉ DU CLUSTERING BERTOPIC (SI EXÉCUTÉ) ===")
     clusters_path = os.path.join(PROCESSED_DIR, "offres_avec_clusters_2024_2026.csv")
     if os.path.exists(clusters_path):
         df_cl = pd.read_csv(clusters_path, encoding="utf-8-sig")

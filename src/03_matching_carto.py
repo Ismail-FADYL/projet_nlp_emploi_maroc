@@ -91,7 +91,7 @@ def run_matching_and_cartography():
             ),
         )
         .reset_index()
-        .merge(regions_sec[["région", "indicateurs_clés"]], on="région", how="left")
+        .merge(regions_sec[["région", "indicateurs_clés"]].drop_duplicates(subset=["région"]),on="région", how="left",)
         .sort_values(["région", "nb_offres_qualifiees"], ascending=[True, False])
     )
     carto_detaillee.to_csv(

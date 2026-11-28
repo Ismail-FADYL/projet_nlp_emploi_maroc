@@ -129,5 +129,12 @@ with tab4:
     st.dataframe(corr_full[["id_competence", "nom_fr", "établissement", "intitulé", "niveau", "niveau_couverture", "écart_identifié"]], use_container_width=True, hide_index=True)
 
 with tab5:
+    st.subheader("Contrôle qualité du corpus prétraité")
+    a1, a2, a3, a4 = st.columns(4)
+    a1.metric("Offres dédoublonnées", f"{len(offres):,}".replace(",", " "))
+    a2.metric("Descriptions authentiques", f"{int((~offres['description_imputee']).sum()):,}".replace(",", " "))
+    a3.metric("Descriptions imputées (exclues NLP)", f"{int(offres['description_imputee'].sum())}")
+    n_tronc = int(offres["texte_tronque_900"].sum()) if "texte_tronque_900" in offres.columns else 0
+    a4.metric("Descriptions tronquées 900 car.", f"{n_tronc:,}".replace(",", " "))
     st.subheader("Dictionnaire de données & traçabilité")
     st.dataframe(dico, use_container_width=True, hide_index=True)

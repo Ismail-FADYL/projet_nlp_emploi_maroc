@@ -26,10 +26,15 @@ def run_clustering_and_topics(min_cluster_size: int = 35):
 
     # Filtrage temporel sur la fenêtre récente 2024-2026
     offres_recentes = (
-        offres[offres["date_publication"] >= "2024-01-01"]
+        offres[
+            (offres["date_publication"] >= "2024-01-01")
+            & (~offres["description_imputee"])
+        ]
+        .drop_duplicates(subset=["texte_brut"], keep="first")
         .copy()
         .reset_index(drop=True)
     )
+    
     print(f"Offres retenues pour la modélisation (2024-2026) : {len(offres_recentes)}")
 
     model = SentenceTransformer("BAAI/bge-m3")
