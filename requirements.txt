@@ -16,3 +16,5 @@ streamlit>=1.36.0
 plotly>=5.22.0
 spacy
 pytest>=8.0.0
+tiktoken 
+protobuf>=7.36.1
